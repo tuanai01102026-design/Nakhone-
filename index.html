@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nakhone booking</title>
+<meta name="theme-color" content="#1F3A5F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nakhone booking">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="config.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #F1F3F6; font-family: system-ui, sans-serif; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  #fallback { display: none; padding: 32px 16px; text-align: center; color: #1B2433; }
+  #fallback a { color: #1F3A5F; font-weight: 600; }
+</style>
+</head>
+<body>
+<iframe id="app" title="Nakhone booking" allow="clipboard-write"></iframe>
+<div id="fallback"><p>ເປີດແອັບໂດຍກົງ / Open the app directly:</p><p><a id="direct" href="#" target="_top" rel="noopener">Nakhone booking</a></p></div>
+<script>
+  (function () {
+    var url = window.NAKHONE_URL || "";
+    var f = document.getElementById("app");
+    if (!/^https:\/\/script\.google\.com\//.test(url) || /PASTE_YOUR/.test(url)) {
+      f.style.display = "none"; document.getElementById("fallback").style.display = "block";
+      document.getElementById("fallback").insertAdjacentHTML("afterbegin", "<p><b>config.js</b>: ໃສ່ລິ້ງ Web App ກ່ອນ / set the Web App URL first.</p>");
+      return;
+    }
+    f.src = url;
+    document.getElementById("direct").href = url;
+    // If the iframe is blocked, show a direct link after a while.
+    setTimeout(function () { document.getElementById("fallback").style.display = "block"; document.getElementById("fallback").style.padding = "8px"; document.getElementById("fallback").style.fontSize = "12px"; document.getElementById("fallback").style.position = "fixed"; document.getElementById("fallback").style.bottom = "0"; document.getElementById("fallback").style.right = "8px"; }, 15000);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  })();
+</script>
+</body>
+</html>
